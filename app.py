@@ -30,5 +30,18 @@ def status():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-if __name__ == "__main__":
+if __name__ == "__main__":@app.route("/api/tasks")
+def tasks():
+    if not TOKEN:
+        return jsonify({"error": "Clé API manquante"}), 500
+
+    try:
+        response = requests.get(
+            API_URL + "/services",
+            params={"api_token": TOKEN},
+            timeout=20
+        )
+        return jsonify(response.json()), response.status_code
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", 10000)))
